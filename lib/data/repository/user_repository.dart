@@ -1,3 +1,4 @@
+import 'package:dio/dio.dart';
 import 'package:flutter_blog/_core/utils/my_http.dart';
 
 class UserRepository {
@@ -10,6 +11,16 @@ class UserRepository {
     final requestData = {"username": username, "password": password};
 
     final response = await dio.post("/login", data: requestData);
+
+    return response.data;
+  }
+
+  //Bearer eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzUxMiJ9.eyJpbWdVcmwiOiIvaW1hZ2VzLzEucG5nIiwic3ViIjoibWV0YWNvZGluZyIsImlkIjoxLCJleHAiOjE3NzgzNzI1NTAsInVzZXJuYW1lIjoic3NhciJ9.dYqN40YBmTtNlv-UpLE6V7btIGqCLvkoEbR-v1tTN8cKwx7rZPsJroKWuIExcFEkqqyJWCkb10NEVFz-io7_Yw
+  Future<Map<String, dynamic>> autoLogin(String accessToken) async {
+    final response = await dio.post("/auto/login",
+        options: Options(headers: {"Authorization": "Bearer $accessToken"}));
+
+    print(response.data);
 
     return response.data;
   }
