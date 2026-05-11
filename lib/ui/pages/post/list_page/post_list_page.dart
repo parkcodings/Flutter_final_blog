@@ -20,11 +20,7 @@ class PostListPage extends ConsumerWidget {
       appBar: AppBar(
         title: Text("Blog ${sessionUser.username ?? "로그인안됨"}"),
       ),
-      body: RefreshIndicator(
-        key: refreshKey,
-        onRefresh: () async {},
-        child: PostListBody(),
-      ),
+      body: PostListBody(),
     );
   }
 }

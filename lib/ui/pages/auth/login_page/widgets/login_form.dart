@@ -44,7 +44,6 @@ class LoginForm extends ConsumerWidget {
                 print("password : ${_password.text}");
 
                 await gvm.login(_username.text.trim(), _password.text.trim());
-                Navigator.popAndPushNamed(context, Move.postListPage);
                 // Navigator.popAndPushNamed(context, Move.postListPage);
                 // if (_formKey.currentState!.validate()) {
                 //   Navigator.popAndPushNamed(context, Move.postListPage);

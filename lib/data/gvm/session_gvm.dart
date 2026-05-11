@@ -5,6 +5,7 @@ import 'package:flutter_blog/_core/utils/my_device.dart';
 import 'package:flutter_blog/_core/utils/my_http.dart';
 import 'package:flutter_blog/data/repository/user_repository.dart';
 import 'package:flutter_blog/main.dart';
+import 'package:flutter_blog/ui/pages/post/list_page/post_list_vm.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 class SessionUser {
@@ -56,6 +57,7 @@ class SessionGVM extends Notifier<SessionUser> {
         print("==================== 자동 로그인 성공 ====================");
         // 상태 갱신
         state = SessionUser.fromMap(response["response"]);
+        state.accessToken = accessToken;
 
         // dio 세팅
         dio.options.headers["Authorization"] = state.accessToken;
@@ -65,7 +67,7 @@ class SessionGVM extends Notifier<SessionUser> {
         // 방법 2. then 방식 사용
         // 방법 3. GlobalKey(제일 위에 있는 화면의 context를 글로벌하게 관리) (추천!)
         // 비즈니스 책임 위배한 코드!
-        Navigator.pushNamed(mContext, Move.postListPage);
+        Navigator.popAndPushNamed(mContext, Move.postListPage);
       }
     }
   }
@@ -81,6 +83,8 @@ class SessionGVM extends Notifier<SessionUser> {
 
     // 2. DIO 세팅
     dio.options.headers["Authorization"] = state.accessToken;
+
+    Navigator.popAndPushNamed(mContext, Move.postListPage);
   }
 
   // 로그아웃
